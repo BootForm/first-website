@@ -95,6 +95,16 @@ Change the address in `href` to your own, change the text between the tags to wh
 to say, and delete any line you don't want. Copy a line and change both to add one that isn't there
 already, like a Bluesky profile or your own site.
 
+**Optional: check your link preview.** When you paste your site's address into WhatsApp, Slack or
+LinkedIn, they show a small card with a name, a sentence and a picture. That card comes from the
+lines starting `<meta property="og:` just under the title in `index.html`. Change the name and the
+sentence to match your title and description. Then change the address in `og:image` to your own
+site's address with `sample-profile-photo.jpg` on the end, for example
+`https://yourname.github.io/your-repo/sample-profile-photo.jpg`. Commit, wait a minute, then paste
+your site's address into [opengraph.xyz](https://www.opengraph.xyz/). You should see your name,
+your sentence and your photo. LinkedIn remembers old cards for a while, so if it still shows the
+old one, paste your address into its [Post Inspector](https://www.linkedin.com/post-inspector/).
+
 ---
 
 ## Step 4: Make the contact form actually work
