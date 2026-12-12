@@ -200,10 +200,42 @@ such thing as a question that is too basic here. That is what this repo is for.
 **My changes aren't showing.** Each commit triggers a rebuild that takes about a minute. If it still
 looks old after that, hard-reload the page: `Ctrl+Shift+R`, or `Cmd+Shift+R` on a Mac.
 
-**After sending, people land on a plain "Thanks" page.** That is BootForm's own page, and it is what
-visitors see once the form is claimed. To send them back to your site instead, add a hidden field
-inside the form: `<input type="hidden" name="_redirect" value="https://yourname.com/thanks.html">`.
-The address has to be on the same site as the form.
+**After sending, people land on a plain "Thanks" page.** That is BootForm's own page. You can send
+visitors to a thank-you page on your site after they submit your claimed form.
+
+1. In your copy of the repository, choose **Add file → Create new file**. Name the file `thanks.html`
+   and put it next to `index.html`. Paste this example, then commit the new file.
+
+   ```html
+   <!doctype html>
+   <html lang="en">
+     <head>
+       <meta charset="utf-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1">
+       <title>Thank you</title>
+     </head>
+     <body>
+       <main>
+         <h1>Thank you for your message!</h1>
+         <p><a href="./">Back to my website</a></p>
+       </main>
+     </body>
+   </html>
+   ```
+
+2. Open `index.html`. Add this hidden field inside the `<form>` and replace `yourname` with your
+   GitHub username. If you picked a different repository name, replace `first-website` as well.
+
+   ```html
+   <input type="hidden" name="_redirect" value="https://yourname.github.io/first-website/thanks.html">
+   ```
+
+3. Commit the change and wait for GitHub Pages to publish it. Open the full thank-you address in a
+   private window and check that **Back to my website** opens your homepage. Then send a test
+   message from your claimed form. You should see your own thank-you page after sending.
+
+The address has to be on the same site as the form. If you later put the site on your own domain,
+update the hidden field to the full thank-you address on that domain.
 
 **"This form has reached its limit of 10 held submissions."** You tested it more than ten times
 before claiming. Claim the form and the limit goes away.
